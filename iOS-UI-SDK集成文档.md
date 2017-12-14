@@ -104,7 +104,7 @@ NewsFeedsUISDK提供的功能如下：
     
     由于图集和新闻正文详情图片浏览时，图片可以保存到本地相册，需开通访问相册权限
 
-    info.plist中添加Privacy - Photo Library Usage Description，如上图所示
+    info.plist中添加Privacy - Photo Library Usage Description和Privacy - Photo Library Additions Usage Description
 
 ### 2. NewsFeedsSDK初始化
 
