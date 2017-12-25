@@ -95,7 +95,7 @@ feedsFuncConfig[@"refreshCount"] = @(15);
 SDK为创建每个模块提供了更加详细的接口:
 
 1. `createFeedsView: delegate:config:extraData:`
-2. `createArticleDetailView:delegate:config:extraData:(id)extraData`
+2. `createArticleDetailView:delegate:config:extraData:extraData`
 3. `createChannelContentViewController:type:delegate:config:extraData:`
 
 
