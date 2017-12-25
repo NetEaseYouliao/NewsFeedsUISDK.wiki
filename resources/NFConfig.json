@@ -1,0 +1,93 @@
+{
+    "NFChannelUIOptionKey": {
+        "titleColor": "0x333333",
+        "titleFontSize": 16,
+        "borderColor": "0xffffff",
+        "iconImage": "imageName",
+        "selectBackgroundColor": "0xf1f4f7",
+        "backgroundColor": "0xffffff",
+        "lineSpace": 5
+    },
+    "NFFeedsFuncOptionKey": {
+        "thumbMode": 2,
+        "slidable": true,
+        "defaultChannelID": "",
+        "refreshCount": 10
+    },
+    "NFFeedsUIOptionKey": {
+        "separatorColor": "0xcccccc",
+        "cellTitleSize": 17,
+        "releaseToRefreshText": "松开刷新",
+        "refreshSuccessTextColor": "0xffffff",
+        "lastReadBorderColor": "0x9DD9FF",
+        "backgroundColor": "0xf1f1f1",
+        "bottomLineColor": "0xd8d8d8",
+        "channelBackgroundColor": "0xffffff",
+        "lastReadBackgroundColor": "0xEFF9FF",
+        "cellTitleColor": "0x121212",
+        "loadMoreTextColor": "0x666666",
+        "pullingText": "下拉刷新",
+        "lastReadTextColor": "0x0099fb",
+        "normalTitleColor": "0x888888",
+        "showSeparator": true,
+        "refreshTextColor": "0x666666",
+        "sourceTextColor": "0x9b9b9b",
+        "refreshSuccessBackgroundColor": "0x0099fb",
+        "selectedIndicatorColor": "0x0099fb",
+        "cellBackgroundColor": "0xffffff",
+        "noMoreTextColor": "0x666666",
+        "highlightCellBackgroundColor": "0xf1f1f1",
+        "loadingText": "载入中",
+        "loadMoreText": "正在载入更多",
+        "selectedTitleColor": "0x333333",
+        "showBottomLine": true
+    },
+    "NFDataFuncOptionKey": {
+        "autoRefreshInterval": 3600,
+        "maxCacheNum": 60
+    },
+    "NFArticleUIOptionKey": {
+        "navTintColor": "0x333333",
+        "paragraphSpace": 2,
+        "separatorColor": "",
+        "backgroundColor": "",
+        "sourceTextColor": "",
+        "navShareButtonImage": "imageName",
+        "navBackgroundColor": "0xffffff",
+        "navBottomLineColor": "0xcccccc",
+        "imagePlaceholderColor": "",
+        "paragraphIndent": 2,
+        "lineSpace": 1.5,
+        "titleColor": "",
+        "articleTextSize": 18,
+        "navBackButtonHighlightImage": "imageName",
+        "timeTextColor": "",
+        "customNavTitle": "",
+        "navBackButtonImage": "imageName",
+        "navShareButtonHighlightImage": "imageName",
+        "navType": 1,
+        "articleTextColor": "",
+        "relatedUIOption": {
+            "cellTitleColor": "",
+            "cellTitleSize": 16,
+            "showSeparator": true,
+            "separatorColor": "",
+            "cellBackgroundColor": "",
+            "sourceTextColor": "",
+            "backgroundColor": "",
+            "highlightCellBackgroundColor": ""
+        }
+    },
+    "NFArticleFuncOptionKey": {
+        "supportedSharePlatform": [
+                                   0,
+                                   1
+                                   ],
+        "showRelated": true
+    },
+    "NFChannelFuncOptionKey": {
+        "countInPage": 1,
+        "autoScrollInterval": 3,
+        "refreshCount": 3
+    }
+}
