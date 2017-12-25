@@ -26,7 +26,7 @@
 
 #### 全局配置
 
-#####手动方式
+##### 手动方式
 
 ```objective-c
 #import <NewsFeedsUISDK/NewsFeedsUISDK.h>
