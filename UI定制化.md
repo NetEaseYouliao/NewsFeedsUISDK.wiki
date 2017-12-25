@@ -46,7 +46,7 @@ feedsUIConfig[@"separatorColor"] = @"0xd1d1d1 0.8";
 NSMutableDictionary *feedsFuncConfig = [@{} mutableCopy];
 feedsFuncConfig[@"thumbMode"] = @(NFFeedsOptionThumModSingle);
 feedsFuncConfig[@"refreshCount"] = @(15);
-
+//....添加其他需要的配置，如没有则省略
 [NewsFeedsUISDK configWith:@{
                              NFDataFuncOptionKey: dataConfig,
                               NFFeedsUIOptionKey: feedsUIConfig,
@@ -85,6 +85,109 @@ feedsFuncConfig[@"refreshCount"] = @(15);
 
    plist文件格式请参照[plist模版文件](resources/NFConfig.plist)
 
+
+
+
+#### 单独配置
+
+单独配置允许用户配置更加个性化，比如用户需要显示两个信息流入口，可以为这两个入口提供不一样的视觉和功能。
+
+SDK为创建每个模块提供了更加详细的接口:
+
+1. `createFeedsView: delegate:config:extraData:`
+2. `createArticleDetailView:delegate:config:extraData:(id)extraData`
+3. `createChannelContentViewController:type:delegate:config:extraData:`
+
+
+
+以NFeedsView为例：
+
+```objective-c
+#import <NewsFeedsUISDK/NewsFeedsUISDK.h>
+
+NSMutableDictionary *feedsUIConfig = [@{} mutableCopy];
+feedsUIConfig[@"cellTitleColor"] = @"0x333333";
+feedsUIConfig[@"sourceTextColor"] = @"0x999999";
+feedsUIConfig[@"separatorColor"] = @"0xd1d1d1 0.8";
+
+NSMutableDictionary *feedsFuncConfig = [@{} mutableCopy];
+feedsFuncConfig[@"thumbMode"] = @(NFFeedsOptionThumModSingle);
+feedsFuncConfig[@"refreshCount"] = @(15);
+
+NFeedsView *feedsView = [NewsFeedsUISDK createFeedsView:self.navigationController 
+ 					 delegate:self 
+ 					   config:@{
+                                  NFFeedsUIOptionKey: feedsUIConfig,
+                                  NFFeedsFuncOptionKey: feedsFuncConfig
+                                }
+ 					extraData:@"seperate"];
+```
+
+同样的，单独配置也支持使用`json`等文件格式，不在赘述。
+
+##### NFContainerClassKey
+
+单独配置又增加了一个`NFContainerClassKey`用来限定UI配置生效的场景，`FuncOption`不需要此key。
+
+为了说明这个参数，简要介绍一下SDK用于实现UI配置的原理。
+
+SDK采用`UIAppearance`proxy来实现UI的配置，该`UIAppearance`引入了`UIAppearanceContainer`协议，其中`UIView`和`UIViewController`及其子类都实现了`UIAppearanceContainer`协议。`UIAppearance`proxy会根据view在不同的`UIAppearanceContainer`应用不同的配置。
+
+所以传给`NFContainerClassKey`的值是实现`UIAppearanceContainer`的`Class`。
+
+举例说明：
+
+假设我们有这么一个场景，app需要添加两个信息流小入口在首页列表上，这两个入口需要配置不同的UI，我们可以如下设置
+
+```objective-c
+#import <NewsFeedsUISDK/NewsFeedsUISDK.h>
+
+NSMutableDictionary *channelUIConfig1 = [@{} mutableCopy];
+channelUIConfig1[@"borderColor"] = @"0x333333 0.7";
+channelUIConfig1[@"titleColor"] = @"0x999999";
+channelUIConfig1[@"lineSpace"] = @(6);
+
+NSMutableDictionary *channelFuncConfig1 = [@{} mutableCopy];
+channelFuncConfig1[@"countInPage"] = @(1);
+channelFuncConfig1[@"refreshCount"] = @(5);
+
+UIViewController<NFChannelControllerProtocol> *cvc1 = 
+	[NewsFeedsUISDK createChannelContentViewController:@"1001"                                                                                 											 type:NFChannelControllerTypeTitleBoard
+                                          delegate:self
+                                            config:@{
+                                    NFChannelFuncOptionKey: channelFuncConfig1,
+                                      NFChannelUIOptionKey: channelUIConfig1,
+                                       NFContainerClassKey: NSStringFromClass([CustomCell1 class])
+                                                   }                                                                                  
+                                         extraData:@"entrance1"];
+
+NSMutableDictionary *channelUIConfig2 = [@{} mutableCopy];
+channelUIConfig2[@"borderColor"] = @"0x444444 0.7";
+channelUIConfig2[@"titleColor"] = @"0x888888";
+channelUIConfig2[@"lineSpace"] = @(7);
+
+NSMutableDictionary *channelFuncConfig2 = [@{} mutableCopy];
+channelFuncConfig2[@"countInPage"] = @(2);
+channelFuncConfig2[@"refreshCount"] = @(10);
+
+UIViewController<NFChannelControllerProtocol> *cvc2 = 
+	[NewsFeedsUISDK createChannelContentViewController:@"1002"                                                                                 											 type:NFChannelControllerTypeTitleBoard
+                                          delegate:self
+                                            config:@{
+                                    NFChannelFuncOptionKey: channelFuncConfig2,
+                                      NFChannelUIOptionKey: channelUIConfig2,
+                                       NFContainerClassKey: NSStringFromClass([CustomCell2 class])
+                                                   }                                                                                  
+                                         extraData:@"entrance2"];
+```
+
+`CustomCell1`和`CustomCell2`都是继承自`UITableViewCell`，所以自然也是遵守`UIAppearanceContainer`，只要这两个入口分别`addSubview:`到`CustomCell1`,`CustomCell2`, cvc1和cvc2就会实现不同的UI。
+
+如果用户想把这两个入口显示在不同的`UIViewController`，那么只要将`CustomCell1`,`CustomCell2`替换成`CustomViewController1`和`CustomViewController2`。
+
+
+
+**注意：**如果不提供`NFContainerClassKey`，单独的配置会覆盖全局配置。
 
 
 ### 相关定制属性详解
@@ -137,7 +240,7 @@ feedsFuncConfig[@"refreshCount"] = @(15);
 | paragraphSpace               | CGFloat          | 正文段落间距                                 | 可选值1.5，2，2.5。默认2。                        |
 | lineSpace                    | CGFloat          | 正文行间距                                  | 可选值1.2，1.5，2。默认1.5。                      |
 | imagePlaceholderColor        | NSString*        | 正文图片占位符背景色                             | 颜色值                                      |
-| relatedUIOption              | NFFeedsUIOption  | 正文推荐相关设置                               | 请参考信息流配置                                 |
+| relatedUIOption              | NFFeedsUIOption  | 正文推荐相关设置                               | 请参考[信息流配置](UI自定义)                        |
 
 #### 信息流小入口
 
