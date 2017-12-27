@@ -11,6 +11,7 @@ NewsFeedsUISDK提供的功能如下：
 - 图集浏览页面
 - 视频浏览页面
 - 文章图片浏览页面
+- 信息流入口
 
 接入的模式有两种：
 - 快速集成信息流
@@ -26,25 +27,29 @@ NewsFeedsUISDK提供的功能如下：
 
 网易有料NewsFeedsUISDK主要提供了以下的类：
 
-- **NewsFeedsUISDK** 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例。提供的四种UI，实例创建必须通过该接口生成。
-- **NFeedsView**信息流首页视图类和**NFeedsViewDelegate**相关的回调接口
-- **NFArticleDetailView**文章详情的视图和**NFArticleDetailViewDelegate**相关的回调接口
-- **NFPicSetGalleryViewController**图集页面和**NFPicSetGalleryDelegate**相关的回调接口
-- **NFVideoBrowserViewController**视频浏览页面和**NFVideoBrowserDelegate**相关的回调接口
-- **NFArticleGalleryViewController**新闻详情的图片浏览页面和**NFArticleGalleryDelegate**相关的回调接口
+- **`NewsFeedsUISDK`** 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例。提供的四种UI，实例创建必须通过该接口生成。
+- **`NFeedsView`**信息流首页视图类和**`NFeedsViewDelegate`**相关的回调接口
+- **`NFArticleDetailView`**文章详情的视图和**`NFArticleDetailViewDelegate`**相关的回调接口
+- **`NFPicSetGalleryViewController`**图集页面和**`NFPicSetGalleryDelegate`**相关的回调接口
+- **`NFVideoBrowserViewController`**视频浏览页面和**`NFVideoBrowserDelegate`**相关的回调接口
+- **`NFArticleGalleryViewController`**新闻详情的图片浏览页面和**`NFArticleGalleryDelegate`**相关的回调接口
+- ​
 
 ---
 
 ## 开发准备
 
 ### 1. SDK导入
+
+- #### 手动导入
+
 网易有料NewsFeedsSDK、NewsFeedsUISDK 可通过手动下载，并添加到项目中集成使用。
 
-1. 将下载得到的NewsFeedsSDK.framework和NFBundle.bundle手动导入到工程中。
+1. 将下载得到的NewsFeedsSDK.framework手动导入到工程中。
 2. 将下载得到的NewsFeedsUISDK.framework和NFUIBundle.bundle手动导入到工程中。
 
     将相关包拖进工程的时候，参考下图选项
-    
+
     ![image](http://ofwsr8cl0.bkt.clouddn.com/WechatIMG81.jpeg)
 
     保证Build Phases -> Link Binary With Libraries中包含NewsFeedsSDK.framework和NewsFeedsUISDK.framework
@@ -52,7 +57,7 @@ NewsFeedsUISDK提供的功能如下：
     保证Build Phases -> Copy Bundle Resources中包含NFBundle.bundle和NFUIBundle.bundle
 
 3. 添加系统依赖库
-    
+
     -   libsqlite3.tbd
     -   libz.tbd
     -   libc++.tbd
@@ -89,22 +94,49 @@ NewsFeedsUISDK提供的功能如下：
     ```
 
     若原工程中已包含，可以跳过。
-    
+
     注意 ：保证 SDWebImagede的版本大于 4.0
 
     若在CocoaPods导入过程中，出现错误，用户可以将相关的第三方库源码导入工程即可。
-    
-6. 配置App Transport Security
 
-    由于NewsFeedsSDK返回的video和image的url为http的方式，为了保证能够正常播放视频及加载图片，需在info.plist中配置App Transport Security Settings，并将Allow Arbitrary Loads设为YES，具体设置参考下图：
-    
-    ![image](http://ofwsr8cl0.bkt.clouddn.com/WechatIMG70.jpeg)
+- #### cocoapod集成
 
-7. 配置访问相册权限
-    
-    由于图集和新闻正文详情图片浏览时，图片可以保存到本地相册，需开通访问相册权限
+  现在有料SDK支持cocoapod集成，只需要添加相应的pod就行
 
-    info.plist中添加Privacy - Photo Library Usage Description和Privacy - Photo Library Additions Usage Description
+  1. 首先编辑Podfile, 如果没有先在工程目录下运行`pod init`
+
+  ```ruby
+  #Podfile
+
+  #添加有料源
+  source 'https://github.com/NetEaseYouliao/Specs.git'
+
+  ...
+    
+  target :your_project_target do
+    pod 'NewsFeedsSDK'
+    pod 'NewsFeedsUISDK'
+    ...  #any other pod your project needed
+  end
+  ```
+
+  2. 运行`pod install`
+
+  ​
+
+  当SDK导入工程后，需要修改一些配置
+
+1. 配置App Transport Security
+
+   由于NewsFeedsSDK返回的video和image的url为http的方式，为了保证能够正常播放视频及加载图片，需在info.plist中配置App Transport Security Settings，并将Allow Arbitrary Loads设为YES，具体设置参考下图：
+
+   ![image](http://ofwsr8cl0.bkt.clouddn.com/WechatIMG70.jpeg)
+
+2. 配置访问相册权限
+
+   由于图集和新闻正文详情图片浏览时，图片可以保存到本地相册，需开通访问相册权限
+
+   info.plist中添加Privacy - Photo Library Usage Description和Privacy - Photo Library Additions Usage Description
 
 ### 2. NewsFeedsSDK初始化
 
@@ -119,11 +151,11 @@ NewsFeedsUISDK提供的功能如下：
 
 部分初始化接口及参数说明
 
-接口 | 参数 | 类型 | 描述
----|---|---|---
-setCacheEnabled | enabled | BOOL | 是否开启新闻正文文本和图片缓存，默认开启
-setMaxCachedTime | maxCachedTime | NSInteger | 配置新闻正文文本和图片最大缓存时长, 单位毫秒，默认7天
-setLogLevel | maxLevel | NFSDKMaxLogLevel | 配置日志的打印级别
+| 接口               | 参数            | 类型               | 描述                           |
+| ---------------- | ------------- | ---------------- | ---------------------------- |
+| setCacheEnabled  | enabled       | BOOL             | 是否开启新闻正文文本和图片缓存，默认开启         |
+| setMaxCachedTime | maxCachedTime | NSInteger        | 配置新闻正文文本和图片最大缓存时长, 单位毫秒，默认7天 |
+| setLogLevel      | maxLevel      | NFSDKMaxLogLevel | 配置日志的打印级别                    |
 
 其余配置请参考NewsFeedsSDK的使用接入文档
 
@@ -199,58 +231,19 @@ NSString *version = [NewsFeedsUISDK version];
 ```objc
 - (void)onShareClick:(NSDictionary *)shareInfo
                    type:(NSInteger)type {
-    NSMutableDictionary *userInfo = [@{} mutableCopy];
-    [userInfo setObject:[NSString stringWithFormat:@"youliao://youliao.163yun.com?infoId=%@&infoType=%@&producer=%@", shareInfo[@"infoId"], shareInfo[@"infoType"], shareInfo[@"producer"]] forKey:@"iOSOpenUrl"];
-    [userInfo setObject:[NSString stringWithFormat:@"youliao://youliao.163yun.com?infoId=%@&infoType=%@&producer=%@", shareInfo[@"infoId"], shareInfo[@"infoType"], shareInfo[@"producer"]] forKey:@"androidOpenUrl"];
-
-    NSString *newsImageUrl = shareInfo[@"thumbnail"];
-    UIImage *thumbnail = nil;
-    if (newsImageUrl) {
-        thumbnail = [[SDImageCache sharedImageCache] imageFromCacheForKey: [[SDWebImageManager sharedManager] cacheKeyForURL:[NSURL URLWithString:newsImageUrl]]];
-    }
-
-    NSString *baseUrl;
-
-    baseUrl = @"http://testyouliao.163yun.com";
-
-    NSMutableString *url = [[NSString stringWithFormat:@"%@/h5/index.html#/info", baseUrl] mutableCopy];
-
-    NSMutableDictionary *params = [@{} mutableCopy];
-    [params setValuesForKeysWithDictionary:userInfo];
-    [params setObject:@"1" forKey:@"fss"];
-
-    [params setObject:@"3c11d60d903e49d5a47ad2a58bb0db97" forKey:@"appkey"];
-    [params setObject:@"ca5137e40b874abd893e762f1d53d839" forKey:@"secretkey"];
-
-    [params setObject:[[NSNumber numberWithLongLong:[[NSDate date] timeIntervalSince1970] * 1000] stringValue] forKey:@"timestamp"];
-    [params setObject:shareInfo[@"infoId"] forKey:@"infoid"];
-    [params setObject:shareInfo[@"infoType"] forKey:@"infotype"];
-    [params setObject:shareInfo[@"producer"] forKey:@"producer"];
-    [params setObject:@"2" forKey:@"platform"];
-    [params setObject:@"2" forKey:@"attachPlatform"];
-    [params setObject:[NewsFeedsUISDK version] forKey:@"version"];
-    [params setObject:shareInfo[@"source"] forKey:@"source"];
-    NSMutableString *signature = [@"" mutableCopy];
-    NSMutableString *queryString = [@"" mutableCopy];
-
-    for (NSString *key in params) {
-        NSString *value = params[key];
-        [signature appendFormat:@"%@%@", key, value];
-        if ([queryString isEqualToString:@""]) {
-            [queryString appendFormat:@"%@=%@", key, [self encodeParameter:value]];
-        } else {
-            [queryString appendFormat:@"&%@=%@", key, [self encodeParameter:value]];
-        }
-    }
-    [queryString appendFormat:@"&signature=%@", [self md5:signature]];
-
-    [url appendFormat:@"?%@", queryString];
-
+    NSMutableString *url = [shareInfo[@"shareUrl"] mutableCopy];
+                     
+    //拼接ios open url,scheme替换成用户app的。
+    [url appendFormat:@"&iou=%@", [self encodeParameter:[NSString stringWithFormat:@"youliao://youliao.163yun.com?infoId=%@&infoType=%@&producer=%@", shareInfo[@"infoId"], shareInfo[@"infoType"], shareInfo[@"producer"]]]];
+                     
+    //拼接android open url,scheme替换成用户app的。
+    [url appendFormat:@"&aou=%@", [self encodeParameter:[NSString stringWithFormat:@"youliao://youliao.163yun.com?infoId=%@&infoType=%@&producer=%@", shareInfo[@"infoId"], shareInfo[@"infoType"], shareInfo[@"producer"]]]];
+                     
     [WXApiRequestHandler sendLinkURL:url
                              TagName:shareInfo[@"infoType"]
                                Title:shareInfo[@"title"]
                          Description:shareInfo[@"summary"] ?  : shareInfo[@"source"]
-                          ThumbImage:thumbnail
+                          ThumbImage:shareInfo[@"thumbnail"]
                              InScene:type];
 
 }
@@ -299,7 +292,7 @@ NSString *version = [NewsFeedsUISDK version];
     feedsView.frame = CGRectMake(0, 20 + 44, self.view.bounds.size.width, self.view.bounds.size.height - 64);
     [self.view addSubview:feedsView];
     ```
-    
+
     注意：实现delegate回调
 
     ```objc
@@ -811,7 +804,7 @@ NFVideoBrowserDelegate提供视频类新闻展示页交互事件回调，目前�
 
 
 #### 7、创建文章类新闻正文图片集展示页NFArticleGalleryViewController实例
-```objc
+```objective-c
 /**
  *  @method
  *
