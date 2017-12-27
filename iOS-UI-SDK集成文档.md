@@ -27,13 +27,13 @@ NewsFeedsUISDK提供的功能如下：
 
 网易有料NewsFeedsUISDK主要提供了以下的类：
 
-- `NewsFeedsUISDK` 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例。提供的四种UI，实例创建必须通过该接口生成。
+- `NewsFeedsUISDK` 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例、创建信息流入口实例。提供的五种UI，实例创建必须通过该接口生成。
 - `NFeedsView`信息流首页视图类和`NFeedsViewDelegate`相关的回调接口
 - `NFArticleDetailView`文章详情的视图和`NFArticleDetailViewDelegate`相关的回调接口
 - `NFPicSetGalleryViewController`图集页面和`NFPicSetGalleryDelegate`相关的回调接口
 - `NFVideoBrowserViewController`视频浏览页面和`NFVideoBrowserDelegate`相关的回调接口
 - `NFArticleGalleryViewController`新闻详情的图片浏览页面和`NFArticleGalleryDelegate`相关的回调接口
-- ​
+- `UIViewController<NFChannelControllerProtocol> *`信息流小入口和`NFChannelControllerDelegate`相关的回调接口
 
 ---
 
@@ -864,6 +864,20 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
    extraData:(id)extraData;
 ```
 单击图片的时候，触发该回调
+
+------
+
+#### 8、创建信息流入口实例
+
+信息流入口滚动显示某些频道的新闻摘要，并提供了跳转到feedsView的功能。信息流入口允许用户嵌入到app页面的局部中，增加新闻的曝光。
+
+信息流入口分成以下几类：
+
+* 标题滚动类入口
+
+  [[(/images/titleboard_entrance.png 标题滚动类入口示意图)]]
+
+* 后续添加更多入口...
 
 ---
 
