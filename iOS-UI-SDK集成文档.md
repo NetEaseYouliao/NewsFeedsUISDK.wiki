@@ -875,7 +875,8 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
 
 * 标题滚动类入口
 
-  [[(/images/titleboard_entrance.png 标题滚动类入口示意图)]]
+  [[/images/titleboard_entrance.png|alt=标题滚动类入口示意图]]
+  ![标题滚动类入口示意图](/images/titleboard_entrance.png)
 
 * 后续添加更多入口...
 
