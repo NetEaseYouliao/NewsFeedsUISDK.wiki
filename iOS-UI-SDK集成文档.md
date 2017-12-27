@@ -879,6 +879,55 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
 
 * 后续添加更多入口...
 
+
+
+```objective-c
+/**
+ *  @method
+ *
+ *  @abstract
+ *  创建UIViewController<NFChannelControllerProtocol>实例
+ *
+ *  @param channelId   创建的频道
+ *  @param type        channel入口的展现形式，用NFChannelControllerType枚举类型表示
+ *  @param delegate    NFChannelControllerDelegate回调
+ *  @param config      用来配置功能逻辑和UI样式
+ *  @param extraData   用户可以传入自定义字段，该字段会在回调中返回给用户
+ *
+ *  @warning 如果传入不支持的NFChannelControllerType，该方法会返回nil
+ */
++ (UIViewController<NFChannelControllerProtocol> *)
+                    createChannelContentViewController:(NSString *)channelId
+                                                  type:(NFChannelControllerType)type
+                                              delegate:(id<NFChannelControllerDelegate>)delegate
+                                                config:(NSDictionary *)config
+                                             extraData:(id)extraData;
+```
+
+
+
+具体使用参考demo:
+
+```objective-c
+UIViewController<NFChannelControllerProtocol> * channelVC = 
+  [NewsFeedsUISDK createChannelContentViewController:@"a_channel_id" type:NFChannelControllerTypeTitleBoard delegate:self config:nil extraData:userInfo]; //如果是一键集成，delegate只需要传nil。
+
+//self指当前view controller, view指用户想要嵌入的view，可以是cell的contentView或其他类似小块区域
+[channelVC addToController:self inView:view];
+
+
+//如果用户想移除这个入口
+[channelVC removeFromController];
+```
+
+当点击入口时会产生回调，如果用户使用一键集成，默认将打开`NFeedsView`，并会跳转到入口所示的频道，当前显示的新闻条目会置顶显示。
+
+如果用户采用分开集成，需要实现`NFChannelControllerDelegate`,根据需要打开文章详情或者是`NFeedsView`
+
+入口不会自动刷新，需要用户控制刷新时机，当需要刷新时只要调用`[channelVC refreshList]`。
+
+入口也提供了切换当前频道的功能，`[channelVC changeChannel:@"a_new_channel_id"]`。
+
 ---
 
 
