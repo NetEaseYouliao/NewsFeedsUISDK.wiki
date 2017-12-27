@@ -33,7 +33,7 @@ NewsFeedsUISDK提供的功能如下：
 - `NFPicSetGalleryViewController`图集页面和`NFPicSetGalleryDelegate`相关的回调接口
 - `NFVideoBrowserViewController`视频浏览页面和`NFVideoBrowserDelegate`相关的回调接口
 - `NFArticleGalleryViewController`新闻详情的图片浏览页面和`NFArticleGalleryDelegate`相关的回调接口
-- `UIViewController<NFChannelControllerProtocol> *`信息流小入口和`NFChannelControllerDelegate`相关的回调接口
+- `UIViewController<NFChannelControllerProtocol>`信息流小入口和`NFChannelControllerDelegate`相关的回调接口
 
 ---
 
