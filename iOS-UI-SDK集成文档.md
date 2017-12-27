@@ -27,12 +27,12 @@ NewsFeedsUISDK提供的功能如下：
 
 网易有料NewsFeedsUISDK主要提供了以下的类：
 
-- **`NewsFeedsUISDK`** 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例。提供的四种UI，实例创建必须通过该接口生成。
-- **`NFeedsView`**信息流首页视图类和**`NFeedsViewDelegate`**相关的回调接口
-- **`NFArticleDetailView`**文章详情的视图和**`NFArticleDetailViewDelegate`**相关的回调接口
-- **`NFPicSetGalleryViewController`**图集页面和**`NFPicSetGalleryDelegate`**相关的回调接口
-- **`NFVideoBrowserViewController`**视频浏览页面和**`NFVideoBrowserDelegate`**相关的回调接口
-- **`NFArticleGalleryViewController`**新闻详情的图片浏览页面和**`NFArticleGalleryDelegate`**相关的回调接口
+- `NewsFeedsUISDK` 整个SDK的主入口，单例，主要提供创建信息流首页视图、创建新闻详情视图、创建图集浏览页面、创建文章详情图片浏览页面实例。提供的四种UI，实例创建必须通过该接口生成。
+- `NFeedsView`信息流首页视图类和`NFeedsViewDelegate`相关的回调接口
+- `NFArticleDetailView`文章详情的视图和`NFArticleDetailViewDelegate`相关的回调接口
+- `NFPicSetGalleryViewController`图集页面和`NFPicSetGalleryDelegate`相关的回调接口
+- `NFVideoBrowserViewController`视频浏览页面和`NFVideoBrowserDelegate`相关的回调接口
+- `NFArticleGalleryViewController`新闻详情的图片浏览页面和`NFArticleGalleryDelegate`相关的回调接口
 - ​
 
 ---
@@ -107,7 +107,7 @@ NewsFeedsUISDK提供的功能如下：
 
   ```ruby
   #Podfile
-
+  platform :ios, '9.0'
   #添加有料源
   source 'https://github.com/NetEaseYouliao/Specs.git'
 
