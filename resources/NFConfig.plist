@@ -9,7 +9,7 @@
 		<key>autoRefreshInterval</key>
 		<real>3600</real>
 	</dict>
-	<key>NFChannelFuncOptionKey</key>
+	<key>NFTitleBoardChannelFuncOptionKey</key>
 	<dict>
 		<key>countInPage</key>
 		<integer>1</integer>
@@ -18,7 +18,7 @@
 		<key>autoScrollInterval</key>
 		<integer>3</integer>
 	</dict>
-	<key>NFChannelUIOptionKey</key>
+	<key>NFTitleBoardChannelUIOptionKey</key>
 	<dict>
 		<key>iconImage</key>
 		<string>imageName</string>

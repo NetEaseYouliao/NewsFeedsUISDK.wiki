@@ -1,13 +1,4 @@
 {
-    "NFChannelUIOptionKey": {
-        "titleColor": "0x333333",
-        "titleFontSize": 16,
-        "borderColor": "0xffffff",
-        "iconImage": "imageName",
-        "selectBackgroundColor": "0xf1f4f7",
-        "backgroundColor": "0xffffff",
-        "lineSpace": 5
-    },
     "NFFeedsFuncOptionKey": {
         "thumbMode": 2,
         "slidable": true,
@@ -41,10 +32,6 @@
         "loadMoreText": "正在载入更多",
         "selectedTitleColor": "0x333333",
         "showBottomLine": true
-    },
-    "NFDataFuncOptionKey": {
-        "autoRefreshInterval": 3600,
-        "maxCacheNum": 60
     },
     "NFArticleUIOptionKey": {
         "navTintColor": "0x333333",
@@ -89,5 +76,14 @@
         "countInPage": 1,
         "autoScrollInterval": 3,
         "refreshCount": 3
+    },
+    "NFTitleBoardChannelUIOptionKey": {
+        "titleColor": "0x333333",
+        "titleFontSize": 16,
+        "borderColor": "0xffffff",
+        "iconImage": "imageName",
+        "selectBackgroundColor": "0xf1f4f7",
+        "backgroundColor": "0xffffff",
+        "lineSpace": 5
     }
 }
