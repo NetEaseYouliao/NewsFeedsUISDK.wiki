@@ -16,7 +16,7 @@
   
   * `NFChannelControllerTypeTitleBoard`类型
   
-  自定义时可通过`NFChannelFuncOptionKey.TitleBoard`作为键值，配置功能参数。可通过`NFChannelUIOptionKey.TitleBoard`作为键值，配置UI样式参数。 ​
+  自定义时可通过`NFTitleBoardChannelFuncOptionKey`作为键值，配置功能参数。可通过`NFTitleBoardChannelUIOptionKey`作为键值，配置UI样式参数。 ​
 
 ### 使用方式
 
@@ -29,12 +29,12 @@
 ```objective-c
 #import <NewsFeedsUISDK/NewsFeedsUISDK.h>
 
-[NewsFeedsUISDK startWithAppKey:appKey appSecret:secretKey];
-
-//紧跟着初始化
-NSMutableDictionary *dataConfig = [@{} mutableCopy];
-dataConfig[@"maxCacheNum"] = @(30);                //每个频道最多缓存30条
-dataConfig[@"autoRefreshInterval"] = @(60 * 60 * 3); //三小时自动刷新
+[NewsFeedsUISDK startWithAppKey:appKey 
+                      appSecret:secretKey 
+                         config:@{
+                                  @"maxCacheNum": 30,
+                                  @"autoRefreshInterval":@(60*60*3)
+                                 }];
 
 NSMutableDictionary *feedsUIConfig = [@{} mutableCopy];
 feedsUIConfig[@"cellTitleColor"] = @"0x333333";
@@ -46,7 +46,6 @@ feedsFuncConfig[@"thumbMode"] = @(NFFeedsOptionThumModSingle);
 feedsFuncConfig[@"refreshCount"] = @(15);
 //....添加其他需要的配置，如没有则省略
 [NewsFeedsUISDK configWith:@{
-                             NFDataFuncOptionKey: dataConfig,
                               NFFeedsUIOptionKey: feedsUIConfig,
                             NFFeedsFuncOptionKey: feedsFuncConfig
                              }];
@@ -153,8 +152,8 @@ UIViewController<NFChannelControllerProtocol> *cvc1 =
 	[NewsFeedsUISDK createChannelContentViewController:@"1001"                                                                                 											 type:NFChannelControllerTypeTitleBoard
                                           delegate:self
                                             config:@{
-                                    NFChannelFuncOptionKey: channelFuncConfig1,
-                                      NFChannelUIOptionKey: channelUIConfig1,
+                                    NFTitleBoardChannelFuncOptionKey: channelFuncConfig1,
+                                      NFTitleBoardChannelUIOptionKey: channelUIConfig1,
                                        NFContainerClassKey: NSStringFromClass([CustomCell1 class])
                                                    }                                                                                  
                                          extraData:@"entrance1"];
@@ -172,8 +171,8 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 	[NewsFeedsUISDK createChannelContentViewController:@"1002"                                                                                 											 type:NFChannelControllerTypeTitleBoard
                                           delegate:self
                                             config:@{
-                                    NFChannelFuncOptionKey: channelFuncConfig2,
-                                      NFChannelUIOptionKey: channelUIConfig2,
+                                    NFTitleBoardChannelFuncOptionKey: channelFuncConfig2,
+                                      NFTitleBoardChannelUIOptionKey: channelUIConfig2,
                                        NFContainerClassKey: NSStringFromClass([CustomCell2 class])
                                                    }                                                                                  
                                          extraData:@"entrance2"];
