@@ -2,23 +2,19 @@
 
 为了信息流的界面风格能与集成有料UI SDK 的 APP 能够整体统一，有料SDK 提供了简洁的 UI 和功能自定义配置选项。对于配置分为全局配置和局部配置，局部配置的优先级高于全局配置，针对每个页面做了功能配置和UI配置的区分。
 
-- 数据SDK配置
-
-  功能配置参数在`NFDataFuncOptionKey`中。
-
 - 新闻详情页
 
-  功能配置参数在`NFArticleFuncOptionKey`中，UI样式配置参数在`NFArticleUIOptionKey`中。
+  可通过`NFArticleFuncOptionKey`作为键值，配置功能参数。可通过`NFArticleUIOptionKey`作为键值，配置UI样式参数。
 
 - 信息流首页
 
-  功能配置参数在`NFFeedsFuncOptionKey`中，UI样式配置参数在`NFFeedsUIOptionKey`中。
+  可通过`NFFeedsFuncOptionKey`作为键值，配置功能参数。可通过`NFFeedsUIOptionKey`作为键值，配置UI样式参数。
 
-- 信息流小入口
+- 信息流入口
 
-  功能配置参数在`NFChannelFuncOptionKey`中，UI样式配置参数在`NFChannelUIOptionKey`中。
-
-  ​
+  其中针对不同类型的入口具备不同的配置项。
+  * `NFChannelControllerTypeTitleBoard`类型
+  自定义时可通过`NFChannelFuncOptionKey.TitleBoard`作为键值，配置功能参数。可通过`NFChannelUIOptionKey.TitleBoard`作为键值，配置UI样式参数。 ​
 
 ### 使用方式
 
