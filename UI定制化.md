@@ -13,7 +13,9 @@
 - 信息流入口
 
   其中针对不同类型的入口具备不同的配置项。
+  
   * `NFChannelControllerTypeTitleBoard`类型
+  
   自定义时可通过`NFChannelFuncOptionKey.TitleBoard`作为键值，配置功能参数。可通过`NFChannelUIOptionKey.TitleBoard`作为键值，配置UI样式参数。 ​
 
 ### 使用方式
