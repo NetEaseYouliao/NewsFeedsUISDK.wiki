@@ -47,6 +47,8 @@ NewsFeedsUISDK提供的功能如下：
 
 1. 将下载得到的NewsFeedsSDK.framework手动导入到工程中。
 2. 将下载得到的NewsFeedsUISDK.framework和NFUIBundle.bundle手动导入到工程中。
+3. 下载广点通SDK，导入到工程中，下载链接为:[广点通SDK](https://github.com/NetEaseYouliao/YLGDTMobSDK)
+4. 若使用推送功能，下载个推SDK，导入到工程中，下载链接为:[个推SDK](http://docs.getui.com/download.html)
 
     将相关包拖进工程的时候，参考下图选项
 
@@ -56,7 +58,7 @@ NewsFeedsUISDK提供的功能如下：
 
     保证Build Phases -> Copy Bundle Resources中包含NFBundle.bundle和NFUIBundle.bundle
 
-3. 添加系统依赖库
+5. 添加系统依赖库
 
     -   libsqlite3.tbd
     -   libz.tbd
@@ -72,16 +74,15 @@ NewsFeedsUISDK提供的功能如下：
     -   StoreKit.framework
     -   SafariServices.framework
 
-4. 在 Build Settings -> Other Linker Flags 里，添加选项 -ObjC。
+6. 在 Build Settings -> Other Linker Flags 里，添加选项 -ObjC。
 
 
-5. 使用NewsFeedsUISDK，需依赖的第三方库：
+7. 使用NewsFeedsUISDK，需依赖的第三方库：
 
     -   UITableView+FDTemplateLayoutCell
     -   Masonry
     -   SDWebImage/WebP
     -   SDWebImage/GIF
-    -   KTVHTTPCache
 
     建议使用CocoaPods导入上述5个库
 
@@ -90,7 +91,6 @@ NewsFeedsUISDK提供的功能如下：
       pod 'Masonry'
       pod 'SDWebImage/WebP'
       pod 'SDWebImage/GIF'
-      pod 'KTVHTTPCache'
     ```
 
     若原工程中已包含，可以跳过。
