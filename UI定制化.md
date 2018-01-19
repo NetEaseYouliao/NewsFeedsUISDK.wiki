@@ -211,7 +211,7 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 | 参数名         | 类型                 | 参数说明          | 取值说明                                     |
 | ----------- | ------------------ | ------------- | ---------------------------------------- |
 | showRelated | BOOL               | 文章详情内是否显示相关推荐 | 默认显示：YES，隐藏：NO                           |
-| platforms   | NSArray<NSNumber>* | 支持社交平台的枚举类型   | NFSharePlatform：NFSharePlatformWXSession(微信好友)          NFSharePlatformWXTimeline (微信朋友圈) |
+| supportedSharePlatform   | NSArray<NSNumber>* | 支持社交平台的枚举类型   | NFSharePlatform：NFSharePlatformWXSession(微信好友)          NFSharePlatformWXTimeline (微信朋友圈) |
 
 - **UI自定义**
 
