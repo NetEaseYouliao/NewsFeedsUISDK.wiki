@@ -313,9 +313,8 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 | noMoreTextColor               | Color                         | 没有更多控件字体颜色     |            颜色值            |
 
 *注释：*
-
-1. <p name="1">保证使用取值范围内的值来配置UI，超出范围部分会导致UI显示出错。</p>
-2. <p name="2">Color支持两种格式，如果是不透明的颜色，Color直接传颜色的16进制字符串，比如`0xcccccc`。如果是有透明度的颜色，Color支持传入一个颜色的字典表示，比如`@{"rgb": "0xdddddd", "alpha": "0.7"}`，其中`rgb`代表颜色的16进制字符串表示，`alpha`则是透明度表示，格式都是字符串<p>
-3. <p name="3">图片传入图片名，现在只支持和程序一起打包的main bundle中的图片<p>
-4. <p name="4">Font支持两种格式，如果使用系统字体，只需要传入一个float就行，表示字体大小。如果需要自定义字体，需要传入一个字体的字典表示，比如`@{"name": "Helvetica", "size": "15"}`<p>
-5. <p name="5">EdgeInset是个字典，表示方式为`@{"top": "0", "left": "10", "bottom": "0", "right": "10"}`。如果某一个方向的缩紧是0，可以省略该方向的值，比如设置tableView separator inset, 则可以表示为`@{"left": "10"}`，表示左边锁进10pt<p>
+1. <a name="1" />保证使用取值范围内的值来配置UI，超出范围部分会导致UI显示出错。
+2. <a name="2" />Color支持两种格式，如果是不透明的颜色，Color直接传颜色的16进制字符串，比如`0xcccccc`。如果是有透明度的颜色，Color支持传入一个颜色的字典表示，比如`@{"rgb": "0xdddddd", "alpha": "0.7"}`，其中`rgb`代表颜色的16进制字符串表示，`alpha`则是透明度表示，格式都是字符串
+3. <a name="3" />图片传入图片名，现在只支持和程序一起打包的main bundle中的图片
+4. <a name="4" />Font支持两种格式，如果使用系统字体，只需要传入一个float就行，表示字体大小。如果需要自定义字体，需要传入一个字体的字典表示，比如`@{"name": "Helvetica", "size": "15"}`
+5. <a name="5" />EdgeInset是个字典，表示方式为`@{"top": "0", "left": "10", "bottom": "0", "right": "10"}`。如果某一个方向的缩紧是0，可以省略该方向的值，比如设置tableView separator inset, 则可以表示为`@{"left": "10"}`，表示左边锁进10pt
