@@ -13,9 +13,9 @@
 - 信息流入口
 
   其中针对不同类型的入口具备不同的配置项。
-  
+
   * `NFChannelControllerTypeTitleBoard`类型
-  
+
   自定义时可通过`NFTitleBoardChannelFuncOptionKey`作为键值，配置功能参数。可通过`NFTitleBoardChannelUIOptionKey`作为键值，配置UI样式参数。 ​
 
 ### 使用方式
@@ -208,36 +208,36 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 
 - **功能自定义**
 
-| 参数名         | 类型                 | 参数说明          | 取值说明                                     |
-| ----------- | ------------------ | ------------- | ---------------------------------------- |
-| showRelated | BOOL               | 文章详情内是否显示相关推荐 | 默认显示：YES，隐藏：NO                           |
-| supportedSharePlatform   | NSArray<NSNumber>* | 支持社交平台的枚举类型   | NFSharePlatform：NFSharePlatformWXSession(微信好友)          NFSharePlatformWXTimeline (微信朋友圈) |
+| 参数名                    | 类型                 | 参数说明          | 取值说明                                     |
+| ---------------------- | ------------------ | ------------- | ---------------------------------------- |
+| showRelated            | BOOL               | 文章详情内是否显示相关推荐 | 默认显示：YES，隐藏：NO                           |
+| supportedSharePlatform | NSArray<NSNumber>* | 支持社交平台的枚举类型   | NFSharePlatform：NFSharePlatformWXSession(微信好友)          NFSharePlatformWXTimeline (微信朋友圈) |
 
 - **UI自定义**
 
-| 参数名                          | 类型               | 参数说明                                   | 取值说明                                     |
-| ---------------------------- | ---------------- | -------------------------------------- | ---------------------------------------- |
-| navBackgroundColor           | NSString*        | navigationbar颜色                        | 颜色值 <sup>[[2]](#2)</sup>                 |
-| navBottomLineColor           | NSString*        | navigationbar阴影颜色                      | 颜色值                                      |
-| navTintColor                 | NSString*        | navigationbar title文字颜色                | 颜色值                                      |
-| navBackButtonImage           | NSString*        | navigationbar返回按钮图片                    | 图片名<sup>[[3]](#3)</sup>                  |
-| navBackButtonHighlightImage  | NSString*        | navigationbar返回按钮高亮图片                  | 图片名                                      |
-| navShareButtonImage          | NSString*        | navigationbar分享图片                      | 图片名                                      |
-| navShareButtonHighlightImage | NSString*        | navigationbar分享高亮图片                    | 图片名                                      |
-| navType                      | NFArticleNavType | 新闻页NavigationBar显示类型                   | NFArticleNavType: NFArticleNavTypeSource(显示新闻来源，默认值), NFArticleNavTypeTitle(显示新闻标题),            NFArticleNavTypeCustom(自定义文字),        NFArticleNavTypeNone(不显示) |
-| customNavTitle               | NSString*        | 如果navType=NFArticleNavTypeCustom时显示的文字 |                                          |
-| backgroundColor              | NSString*        | 正文背景颜色                                 | 颜色值                                      |
-| titleColor                   | NSString*        | 正文标题颜色                                 | 颜色值                                      |
-| sourceTextColor              | NSString*        | 文章来源颜色                                 | 颜色值                                      |
-| timeTextColor                | NSString*        | 文章发布时间颜色                               | 颜色值                                      |
-| separatorColor               | NSString*        | 标题和正文分割线颜色                             | 颜色值                                      |
-| articleTextColor             | NSString*        | 正文字体颜色                                 | 颜色值                                      |
-| articleTextSize              | CGFloat          | 正文字体大小                                 |                                          |
-| paragraphIndent              | CGFloat          | 正文段落缩进                                 | 可选值0，1，2。默认0                             |
-| paragraphSpace               | CGFloat          | 正文段落间距                                 | 可选值1.5，2，2.5。默认2。                        |
-| lineSpace                    | CGFloat          | 正文行间距                                  | 可选值1.2，1.5，2。默认1.5。                      |
-| imagePlaceholderColor        | NSString*        | 正文图片占位符背景色                             | 颜色值                                      |
-| relatedUIOption              | NFFeedsUIOption  | 正文推荐相关设置                               | 请参考[信息流配置](UI自定义)                        |
+| 参数名                          | 类型                        | 参数说明                                   | 取值说明                                     |
+| ---------------------------- | ------------------------- | -------------------------------------- | ---------------------------------------- |
+| navBackgroundColor           | Color<sup>[[2]](#2)</sup> | navigationbar颜色                        | 颜色值                                      |
+| navBottomLineColor           | Color                     | navigationbar阴影颜色                      | 颜色值                                      |
+| navTintColor                 | Color                     | navigationbar title文字颜色                | 颜色值                                      |
+| navBackButtonImage           | NSString*                 | navigationbar返回按钮图片                    | 图片名<sup>[[3]](#3)</sup>                  |
+| navBackButtonHighlightImage  | NSString*                 | navigationbar返回按钮高亮图片                  | 图片名                                      |
+| navShareButtonImage          | NSString*                 | navigationbar分享图片                      | 图片名                                      |
+| navShareButtonHighlightImage | NSString*                 | navigationbar分享高亮图片                    | 图片名                                      |
+| navType                      | NFArticleNavType          | 新闻页NavigationBar显示类型                   | NFArticleNavType: NFArticleNavTypeSource(显示新闻来源，默认值), NFArticleNavTypeTitle(显示新闻标题),            NFArticleNavTypeCustom(自定义文字),        NFArticleNavTypeNone(不显示) |
+| customNavTitle               | NSString*                 | 如果navType=NFArticleNavTypeCustom时显示的文字 |                                          |
+| backgroundColor              | Color                     | 正文背景颜色                                 | 颜色值                                      |
+| titleColor                   | Color                     | 正文标题颜色                                 | 颜色值                                      |
+| sourceTextColor              | Color                     | 文章来源颜色                                 | 颜色值                                      |
+| timeTextColor                | Color                     | 文章发布时间颜色                               | 颜色值                                      |
+| separatorColor               | Color                     | 标题和正文分割线颜色                             | 颜色值                                      |
+| articleTextColor             | Color                     | 正文字体颜色                                 | 颜色值                                      |
+| articleTextSize              | CGFloat                   | 正文字体大小                                 |                                          |
+| paragraphIndent              | CGFloat                   | 正文段落缩进                                 | 可选值0，1，2。默认0                             |
+| paragraphSpace               | CGFloat                   | 正文段落间距                                 | 可选值1.5，2，2.5。默认2。                        |
+| lineSpace                    | CGFloat                   | 正文行间距                                  | 可选值1.2，1.5，2。默认1.5。                      |
+| imagePlaceholderColor        | Color                     | 正文图片占位符背景色                             | 颜色值                                      |
+| relatedUIOption              | NFFeedsUIOption           | 正文推荐相关设置                               | 请参考[信息流配置](UI自定义)                        |
 
 #### 信息流小入口
 
@@ -251,15 +251,15 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 
 - **UI自定义**
 
-| 参数名                   | 类型        | 参数说明                | 取值说明                 |
-| --------------------- | --------- | ------------------- | -------------------- |
-| iconImage             | NSString* | navigationbar返回按钮图片 | 图片名， 建议大小32px*32px以下 |
-| backgroundColor       | NSString* | 入口背景颜色              | 颜色值                  |
-| selectBackgroundColor | NSString* | 入口选中背景颜色            | 颜色值                  |
-| borderColor           | NSString* | 上下边界颜色              | 颜色值                  |
-| titleColor            | NSString* | 标题颜色                | 颜色值                  |
-| titleFontSize         | CGFloat   | 标题文字大小              | 颜色值                  |
-| lineSpace             | CGFloat   | 两行标题之间的间隔           | 只有当countInPage=2时生效  |
+| 参数名                   | 类型                       | 参数说明                | 取值说明                 |
+| --------------------- | ------------------------ | ------------------- | -------------------- |
+| iconImage             | NSString*                | navigationbar返回按钮图片 | 图片名， 建议大小32px*32px以下 |
+| backgroundColor       | Color                    | 入口背景颜色              | 颜色值                  |
+| selectBackgroundColor | Color                    | 入口选中背景颜色            | 颜色值                  |
+| borderColor           | Color                    | 上下边界颜色              | 颜色值                  |
+| titleColor            | Color                    | 标题颜色                | 颜色值                  |
+| titleFont             | Font<sup>[[4]](#4)</sup> | 标题文字                | 字体                   |
+| lineSpace             | CGFloat                  | 两行标题之间的间隔           | 只有当countInPage=2时生效  |
 
 #### 信息流首页
 
@@ -274,37 +274,48 @@ UIViewController<NFChannelControllerProtocol> *cvc2 =
 
 - **UI自定义**
 
-| 参数名                           | 类型        | 参数说明           |           取值说明            |
-| :---------------------------- | :-------- | :------------- | :-----------------------: |
-| channelBackgroundColor        | NSString* | 频道条目背景色        |            颜色值            |
-| normalTitleColor              | NSString* | 未选中状态下标题颜色     |            颜色值            |
-| selectedTitleColor            | NSString* | 选中状态下标题颜色      |            颜色值            |
-| selectedIndicatorColor        | NSString* | 选中状态下指示器颜色     |            颜色值            |
-| showBottomLine                | BOOL      | 是否展示底部分割线      |       默认显示YES，隐藏：NO       |
-| bottomLineColor               | NSString* | 底部分割线颜色        |            颜色值            |
-| backgroundColor               | NSString* | 信息流背景色         |            颜色值            |
-| cellBackgroundColor           | NSString* | 单条新闻cell的背景色   |            颜色值            |
-| highlightCellBackgroundColor  | NSString* | 点击新闻cell的高亮背景色 |            颜色值            |
-| cellTitleColor                | NSString* | 新闻cell的标题字体颜色  |            颜色值            |
-| cellTitleSize                 | CGFloat   | 新闻cell的标题字号大小  |        可取值14，16，18        |
-| sourceTextColor               | NSString* | 新闻cell的来源字体颜色  |            颜色值            |
-| showSeparator                 | BOOL      | 是否显示信息流列表分割线   |      默认显示：YES，隐藏：NO       |
-| separatorColor                | NSString* | 信息流列表分割线颜色     | 如果showSeparator=NO，该值不起作用 |
-| lastReadBackgroundColor       | NSString* | 上次已读信息提示背景色    |            颜色值            |
-| lastReadBorderColor           | NSString* | 上次已读信息提示边框色    |            颜色值            |
-| lastReadTextColor             | NSString* | 上次已读信息提示字体颜色   |            颜色值            |
-| pullingText                   | NSString* | 下拉刷新控件一般状态文字   |         默认值"下拉刷新"         |
-| releaseToRefreshText          | NSString* | 下拉刷新控件松开状态文字   |         默认值"松开刷新"         |
-| loadingText                   | NSString* | 下拉刷新控件加载中状态文字  |         默认值"加载中"          |
-| refreshTextColor              | NSString* | 下拉刷新控件的字体颜色    |            颜色值            |
-| refreshSuccessBackgroundColor | NSString* | 刷新成功后提示控件背景色   |            颜色值            |
-| refreshSuccessTextColor       | NSString* | 刷新成功后提示控件字体颜色  |            颜色值            |
-| loadMoreText                  | NSString* | 加载更多控件正在加载文字   |        默认值"正在载入更多"        |
-| loadMoreTextColor             | NSString* | 加载更多控件字体颜色     |            颜色值            |
-| noMoreTextColor               | NSString* | 没有更多控件字体颜色     |            颜色值            |
+| 参数名                           | 类型                            | 参数说明           |           取值说明            |
+| :---------------------------- | :---------------------------- | :------------- | :-----------------------: |
+| channelBackgroundColor        | Color                         | 频道条目背景色        |            颜色值            |
+| normalTitleColor              | Color                         | 未选中状态下标题颜色     |            颜色值            |
+| selectedTitleColor            | Color                         | 选中状态下标题颜色      |            颜色值            |
+| selectedIndicatorColor        | Color                         | 选中状态下指示器颜色     |            颜色值            |
+| showBottomLine                | BOOL                          | 是否展示底部分割线      |       默认显示YES，隐藏：NO       |
+| bottomLineColor               | Color                         | 底部分割线颜色        |            颜色值            |
+| backgroundColor               | Color                         | 信息流背景色         |            颜色值            |
+| cellBackgroundColor           | Color                         | 单条新闻cell的背景色   |            颜色值            |
+| highlightCellBackgroundColor  | Color                         | 点击新闻cell的高亮背景色 |            颜色值            |
+| cellTitleColor                | Color                         | 新闻cell的标题字体颜色  |            颜色值            |
+| cellTitleFont                 | Font                          | 新闻cell的标题字号    |        可取值14，16，18        |
+| sourceTextColor               | Color                         | 新闻cell的来源字体颜色  |            颜色值            |
+| sourceTextFont                | Font                          | 新闻cell的来源字体    |            字体             |
+| contentInset                  | EdgeInset<sup>[[5]](#5)</sup> | 新闻cell的缩紧      |    默认值{16, 16, 16, 16}    |
+| leftToRight                   | BOOL                          | 单图新闻图片饿方向      |  YES：图片在右边，默认。NO: 图片在左边   |
+| smallImageRatio               | CGFloat                       | 小图长宽比          |           默认3/2           |
+| largeImageRatio               | CGFloat                       | 大图长宽比          |           默认2/1           |
+| trippleImageHSpace            | CGFloat                       | 三图新闻的图片间距      |            默认7            |
+| titleImageVSpace              | CGFloat                       | 标题和图片的垂直方向间距   |            默认8            |
+| imageSourceVSpace             | CGFloat                       | 图片和来源的垂直方向间距   |           默认10            |
+| showSeparator                 | BOOL                          | 是否显示信息流列表分割线   |      默认显示：YES，隐藏：NO       |
+| separatorColor                | Color                         | 信息流列表分割线颜色     | 如果showSeparator=NO，该值不起作用 |
+| separatorInset                | EdgeInset                     | 新闻cell分割线锁进    |       默认{left: 16}        |
+| lastReadBackgroundColor       | Color                         | 上次已读信息提示背景色    |            颜色值            |
+| lastReadBorderColor           | Color                         | 上次已读信息提示边框色    |            颜色值            |
+| lastReadTextColor             | Color                         | 上次已读信息提示字体颜色   |            颜色值            |
+| pullingText                   | Color                         | 下拉刷新控件一般状态文字   |         默认值"下拉刷新"         |
+| releaseToRefreshText          | NSString*                     | 下拉刷新控件松开状态文字   |         默认值"松开刷新"         |
+| loadingText                   | NSString*                     | 下拉刷新控件加载中状态文字  |         默认值"加载中"          |
+| refreshTextColor              | Color                         | 下拉刷新控件的字体颜色    |            颜色值            |
+| refreshSuccessBackgroundColor | Color                         | 刷新成功后提示控件背景色   |            颜色值            |
+| refreshSuccessTextColor       | Color                         | 刷新成功后提示控件字体颜色  |            颜色值            |
+| loadMoreText                  | NSString*                     | 加载更多控件正在加载文字   |        默认值"正在载入更多"        |
+| loadMoreTextColor             | Color                         | 加载更多控件字体颜色     |            颜色值            |
+| noMoreTextColor               | Color                         | 没有更多控件字体颜色     |            颜色值            |
 
 *注释：*
 
 1. <p name="1">保证使用取值范围内的值来配置UI，超出范围部分会导致UI显示出错。</p>
-2. <p name="2">iOS颜色值的完整格式为`32位无符号整型 alpha`，比如`0xffffff 0.6`表示颜色值是0xffffff，透明度是0.6.如果颜色透明度为1，则可以省略透明度，简写为`0xffffff`.<p>
+2. <p name="2">Color支持两种格式，如果是不透明的颜色，Color直接传颜色的16进制字符串，比如`0xcccccc`。如果是有透明度的颜色，Color支持传入一个颜色的字典表示，比如`@{"rgb": "0xdddddd", "alpha": "0.7"}`，其中`rgb`代表颜色的16进制字符串表示，`alpha`则是透明度表示，格式都是字符串<p>
 3. <p name="3">图片传入图片名，现在只支持和程序一起打包的main bundle中的图片<p>
+4. <p name="4">Font支持两种格式，如果使用系统字体，只需要传入一个float就行，表示字体大小。如果需要自定义字体，需要传入一个字体的字典表示，比如`@{"name": "Helvetica", "size": "15"}`<p>
+5. <p name="5">EdgeInset是个字典，表示方式为`@{"top": "0", "left": "10", "bottom": "0", "right": "10"}`。如果某一个方向的缩紧是0，可以省略该方向的值，比如设置tableView separator inset, 则可以表示为`@{"left": "10"}`，表示左边锁进10pt<p>

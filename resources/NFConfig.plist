@@ -30,7 +30,7 @@
 		<string>0xffffff</string>
 		<key>titleColor</key>
 		<string>0x333333</string>
-		<key>titleFontSize</key>
+		<key>titleFont</key>
 		<integer>16</integer>
 		<key>lineSpace</key>
 		<integer>5</integer>
@@ -68,14 +68,49 @@
 		<string>0xf1f1f1</string>
 		<key>cellTitleColor</key>
 		<string>0x121212</string>
-		<key>cellTitleSize</key>
+		<key>cellTitleFont</key>
 		<integer>17</integer>
 		<key>sourceTextColor</key>
 		<string>0x9b9b9b</string>
+		<key>sourceTextFont</key>
+		<dict>
+			<key>name</key>
+			<string>Helvetica</string>
+			<key>size</key>
+			<string>12</string>
+		</dict>
+		<key>contentInset</key>
+		<dict>
+			<key>top</key>
+			<string>16</string>
+			<key>left</key>
+			<string>16</string>
+			<key>bottom</key>
+			<string>16</string>
+			<key>right</key>
+			<string>16</string>
+		</dict>
+		<key>leftToRight</key>
+		<true/>
+		<key>smallImageRatio</key>
+		<real>1.5</real>
+		<key>largeImageRatio</key>
+		<integer>2</integer>
+		<key>trippleImageHSpace</key>
+		<integer>7</integer>
+		<key>titleImageVSpace</key>
+		<integer>8</integer>
+		<key>imageSourceVSpace</key>
+		<integer>10</integer>
 		<key>showSeparator</key>
 		<true/>
 		<key>separatorColor</key>
 		<string>0xcccccc</string>
+		<key>separatorInset</key>
+		<dict>
+			<key>left</key>
+			<string>16</string>
+		</dict>
 		<key>lastReadBackgroundColor</key>
 		<string>0xEFF9FF</string>
 		<key>lastReadBorderColor</key>
@@ -120,7 +155,12 @@
 		<key>navBackgroundColor</key>
 		<string>0xffffff</string>
 		<key>navBottomLineColor</key>
-		<string>0xcccccc</string>
+		<dict>
+			<key>rgb</key>
+			<string>0xcccccc</string>
+			<key>alpha</key>
+			<string>1</string>
+		</dict>
 		<key>navTintColor</key>
 		<string>0x333333</string>
 		<key>navBackButtonImage</key>
@@ -144,7 +184,7 @@
 		<key>articleTextColor</key>
 		<string></string>
 		<key>articleTextSize</key>
-		<integer>18</integer>
+		<string>18</string>
 		<key>paragraphIndent</key>
 		<integer>2</integer>
 		<key>paragraphSpace</key>
@@ -165,7 +205,7 @@
 			<string></string>
 			<key>sourceTextColor</key>
 			<string></string>
-			<key>cellTitleSize</key>
+			<key>cellTitleFont</key>
 			<integer>16</integer>
 			<key>showSeparator</key>
 			<true/>
