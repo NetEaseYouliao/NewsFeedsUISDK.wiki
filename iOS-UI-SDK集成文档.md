@@ -138,26 +138,14 @@ NewsFeedsUISDK提供的功能如下：
 
    info.plist中添加Privacy - Photo Library Usage Description和Privacy - Photo Library Additions Usage Description
 
-### 2. NewsFeedsSDK初始化
+### 2. NewsFeedsUISDK初始化
 
-首先调用NewsFeedsSDK初始化，否则后续UI功能无法使用，具体使用可参考demo
-```objc
-[[NewsFeedsSDK sharedInstance] startWithAppKey:@"appkey" appSecret:@"appsecret"];
+首先调用NewsFeedsUISDK初始化，否则后续UI功能无法使用，具体使用可参考demo
+
+```objective-c
+[[NewsFeedsUISDK sharedInstance] startWithAppKey:@"appkey" appSecret:@"appsecret" config: nil];
 ```
-配置广告的弹出页，否则广告功能无法使用，需在列表加载之前调用此接口，具体可参考demo
-```objc
-[[NewsFeedsSDK sharedInstance] setAdPresentController:presentController];
-```
-
-部分初始化接口及参数说明
-
-| 接口               | 参数            | 类型               | 描述                           |
-| ---------------- | ------------- | ---------------- | ---------------------------- |
-| setCacheEnabled  | enabled       | BOOL             | 是否开启新闻正文文本和图片缓存，默认开启         |
-| setMaxCachedTime | maxCachedTime | NSInteger        | 配置新闻正文文本和图片最大缓存时长, 单位毫秒，默认7天 |
-| setLogLevel      | maxLevel      | NFSDKMaxLogLevel | 配置日志的打印级别                    |
-
-其余配置请参考NewsFeedsSDK的使用接入文档
+config配置请参考[UI定制化](https://github.com/NetEaseYouliao/NewsFeedsUISDK/wiki/UI定制化)
 
 ---
 
@@ -888,7 +876,7 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
  *  @abstract
  *  创建UIViewController<NFChannelControllerProtocol>实例
  *
- *  @param channelId   创建的频道
+ *  @param channelTag   创建的频道Tag
  *  @param type        channel入口的展现形式，用NFChannelControllerType枚举类型表示
  *  @param delegate    NFChannelControllerDelegate回调
  *  @param config      用来配置功能逻辑和UI样式
@@ -897,7 +885,7 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
  *  @warning 如果传入不支持的NFChannelControllerType，该方法会返回nil
  */
 + (UIViewController<NFChannelControllerProtocol> *)
-                    createChannelContentViewController:(NSString *)channelId
+                    createChannelContentViewController:(NSString *)channelTag
                                                   type:(NFChannelControllerType)type
                                               delegate:(id<NFChannelControllerDelegate>)delegate
                                                 config:(NSDictionary *)config
@@ -910,7 +898,7 @@ NFArticleGalleryViewController *browserVC = [NewsFeedsUISDK createArticleGallery
 
 ```objective-c
 UIViewController<NFChannelControllerProtocol> * channelVC = 
-  [NewsFeedsUISDK createChannelContentViewController:@"a_channel_id" type:NFChannelControllerTypeTitleBoard delegate:self config:nil extraData:userInfo]; //如果是一键集成，delegate只需要传nil。
+  [NewsFeedsUISDK createChannelContentViewController:@"a_channel_tag" type:NFChannelControllerTypeTitleBoard delegate:self config:nil extraData:userInfo]; //如果是一键集成，delegate只需要传nil。
 
 //self指当前view controller, view指用户想要嵌入的view，可以是cell的contentView或其他类似小块区域
 [channelVC addToController:self inView:view];
@@ -926,7 +914,7 @@ UIViewController<NFChannelControllerProtocol> * channelVC =
 
 入口不会自动刷新，需要用户控制刷新时机，当需要刷新时只要调用`[channelVC refreshList]`。
 
-入口也提供了切换当前频道的功能，`[channelVC changeChannel:@"a_new_channel_id"]`。
+入口也提供了切换当前频道的功能，`[channelVC changeChannelTag:@"a_new_channel_tag"]`。
 
 ---
 
@@ -975,10 +963,10 @@ UIViewController<NFChannelControllerProtocol> * channelVC =
 /**
  * 允许用户直接定位到某一个频道
  *
- * @param channelId    频道ID
+ * @param channelTag    频道Tag
  * @param animated     是否显示动画
  */
-- (void)setSelectedWithChannel:(NSString *)channelId
+- (void)setSelectedWithChannel:(NSString *)channelTag
                       animated:(BOOL)animated;
 ```
 可调用该接口实现定位到某个频道的功能
