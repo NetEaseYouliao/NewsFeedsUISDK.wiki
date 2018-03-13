@@ -306,7 +306,7 @@ NSString *version = [NewsFeedsUISDK version];
 
 #### 信息流主页回调接口说明(NFeedsViewDelegate)
 
-NFeedsViewDelegate为NFeedsView类对应的回调，提供信息流主页交互事件回调，目前支持的交互事件回调有：新闻被点击。
+NFeedsViewDelegate为NFeedsView类对应的回调，提供信息流主页交互事件回调，目前支持的交互事件回调有：新闻被点击，自定义model。
 
 - 新闻被点击
 
@@ -330,6 +330,31 @@ NFeedsViewDelegate为NFeedsView类对应的回调，提供信息流主页交互�
                     extraData:(id)extraData;
 ```
 注意这里的extraData是初始化NFeedsViewt实例时，传入的用户自定义数据。
+
+
+
+- 自定义model
+
+```objc
+/**
+ *  @method
+ *
+ *  @abstract
+ *  自定义插入新闻
+ *
+ *  @param channelInfo     频道
+ *  @param loadType        0代表上拉加载更多，1代表下拉刷新
+ *  @param block           用户获取到新闻信息block返回
+ *
+ *  @discussion
+ *  若用户无需实现自定义新闻列表插入数据，则无需实现该接口，
+ *  自定义的infoType不可以为article/picset/video字段，用户自定义设置，并在点击回调中实现相应的点击跳转逻辑
+ */
+@optional
+- (void)customNewsWithChannel:(NFChannelInfo *)channelInfo
+                     loadType:(NSInteger)type
+               comletionBlock:(void(^)(NSArray  <NFNewsInfo *>*newsList, NSIndexSet *indexSet))block;
+```
 
 ---
 
