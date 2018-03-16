@@ -333,7 +333,7 @@ NFeedsViewDelegate为NFeedsView类对应的回调，提供信息流主页交互�
 
 
 
-- 自定义model
+- 列表自定义数据展现
 
 ```objc
 /**
